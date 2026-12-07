@@ -1018,11 +1018,11 @@
             <div class="relay-card off" id="relayCard1">
                 <div class="relay-info">
                     <span class="relay-label">💡 Zone-1 Load</span>
-                    <span class="relay-status off" id="relayStatus1">● OFF</span>
+                    <span class="relay-status on" id="relayStatus1">● ON</span>
                 </div>
                 <div class="relay-buttons">
-                    <button class="btn-off" id="relayOn1" onclick="setRelay(1, 0)">ON</button>
-                    <button class="btn-on" id="relayOff1" onclick="setRelay(1, 1)">OFF</button>
+                    <button class="btn-off" id="relayOn1" onclick="setRelay(4, 0)">ON</button>
+                    <button class="btn-on" id="relayOff1" onclick="setRelay(4, 1)">OFF</button>
                 </div>
             </div>
 
@@ -1030,11 +1030,11 @@
             <div class="relay-card off" id="relayCard2">
                 <div class="relay-info">
                     <span class="relay-label">💡 Zone-2 Load</span>
-                    <span class="relay-status off" id="relayStatus2">● OFF</span>
+                    <span class="relay-status on" id="relayStatus2">● ON</span>
                 </div>
                 <div class="relay-buttons">
-                    <button class="btn-off" id="relayOn2" onclick="setRelay(2, 0)">ON</button>
-                    <button class="btn-on" id="relayOff2" onclick="setRelay(2, 1)">OFF</button>
+                    <button class="btn-off" id="relayOn2" onclick="setRelay(5, 0)">ON</button>
+                    <button class="btn-on" id="relayOff2" onclick="setRelay(5, 1)">OFF</button>
                 </div>
             </div>
 
@@ -1042,11 +1042,11 @@
             <div class="relay-card off" id="relayCard3">
                 <div class="relay-info">
                     <span class="relay-label">💡 Zone-3 Load</span>
-                    <span class="relay-status off" id="relayStatus3">● OFF</span>
+                    <span class="relay-status on" id="relayStatus3">● ON</span>
                 </div>
                 <div class="relay-buttons">
-                    <button class="btn-off" id="relayOn3" onclick="setRelay(3, 0)">ON</button>
-                    <button class="btn-on" id="relayOff3" onclick="setRelay(3, 1)">OFF</button>
+                    <button class="btn-off" id="relayOn3" onclick="setRelay(6, 0)">ON</button>
+                    <button class="btn-on" id="relayOff3" onclick="setRelay(6, 1)">OFF</button>
                 </div>
             </div>
         </div>
@@ -1279,24 +1279,24 @@
             statusText: document.getElementById('statusText'),
             toast: document.getElementById('toast'),
             relayCards: {
-                1: document.getElementById('relayCard1'),
-                2: document.getElementById('relayCard2'),
-                3: document.getElementById('relayCard3'),
+                4: document.getElementById('relayCard1'),
+                5: document.getElementById('relayCard2'),
+                6: document.getElementById('relayCard3'),
             },
             relayStatus: {
-                1: document.getElementById('relayStatus1'),
-                2: document.getElementById('relayStatus2'),
-                3: document.getElementById('relayStatus3'),
+                4: document.getElementById('relayStatus1'),
+                5: document.getElementById('relayStatus2'),
+                6: document.getElementById('relayStatus3'),
             },
             relayOnBtns: {
-                1: document.getElementById('relayOn1'),
-                2: document.getElementById('relayOn2'),
-                3: document.getElementById('relayOn3'),
+                4: document.getElementById('relayOn1'),
+                5: document.getElementById('relayOn2'),
+                6: document.getElementById('relayOn3'),
             },
             relayOffBtns: {
-                1: document.getElementById('relayOff1'),
-                2: document.getElementById('relayOff2'),
-                3: document.getElementById('relayOff3'),
+                4: document.getElementById('relayOff1'),
+                5: document.getElementById('relayOff2'),
+                6: document.getElementById('relayOff3'),
             },
         };
 
@@ -1409,7 +1409,7 @@
         // FETCH RELAY STATES
         // =============================================
         async function fetchRelayStates() {
-            for (let i = 1; i <= 3; i++) {
+            for (let i = 4; i <= 6; i++) {
                 try {
                     const resp = await fetch(DB_URL + '/relay' + i + '/state.json');
                     if (!resp.ok) throw new Error('HTTP ' + resp.status);
